@@ -83,7 +83,10 @@ class HostService : Service() {
         dc = pc.createDataChannel("ctl", DataChannel.Init()).apply {
             registerObserver(object : DataChannel.Observer {
                 override fun onBufferedAmountChange(p: Long) {}
-                override fun onStateChange() {}
+                // Helper's app closed (End, Back, or left the screen): the link closes, so stop right away.
+                override fun onStateChange() {
+                    if (dc?.state() == DataChannel.State.CLOSED) main.post { stop() }
+                }
                 override fun onMessage(b: DataChannel.Buffer) {
                     val bytes = ByteArray(b.data.remaining()).also { b.data.get(it) }
                     val m = runCatching { JSONObject(String(bytes)) }.getOrNull() ?: return

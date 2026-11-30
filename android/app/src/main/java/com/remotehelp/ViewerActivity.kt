@@ -7,12 +7,11 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import android.view.inputmethod.EditorInfo
 import android.widget.Button
-import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
 import org.webrtc.DataChannel
@@ -25,7 +24,7 @@ import org.webrtc.VideoTrack
 import java.nio.ByteBuffer
 import kotlin.math.hypot
 
-/** Runs on the helper's phone: shows the remote screen and sends touches/keys/text. */
+/** Runs on the helper's phone: shows the remote screen and sends touches and Back. */
 class ViewerActivity : AppCompatActivity() {
     private lateinit var renderer: SurfaceViewRenderer
     private lateinit var stage: View
@@ -65,24 +64,13 @@ class ViewerActivity : AppCompatActivity() {
             setOnTouchListener { _, e -> onTouch(e); true }
         }
 
-        fun key(k: String) = send(JSONObject().put("t", "key").put("k", k))
         findViewById<Button>(R.id.end).setOnClickListener { finish() }
-        findViewById<Button>(R.id.keyBack).setOnClickListener { key("back") }
-        findViewById<Button>(R.id.keyHome).setOnClickListener { key("home") }
-        findViewById<Button>(R.id.keyApps).setOnClickListener { key("recents") }
-
-        val typeRow = findViewById<View>(R.id.typeRow)
-        val typed = findViewById<EditText>(R.id.typed)
-        findViewById<Button>(R.id.keyType).setOnClickListener {
-            typeRow.visibility = if (typeRow.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-            if (typeRow.visibility == View.VISIBLE) typed.requestFocus()
-        }
-        val sendText = {
-            if (typed.text.isNotEmpty()) send(JSONObject().put("t", "text").put("s", typed.text.toString()))
-            typed.setText("")
-        }
-        findViewById<Button>(R.id.send).setOnClickListener { sendText() }
-        typed.setOnEditorActionListener { _, a, _ -> if (a == EditorInfo.IME_ACTION_SEND) { sendText(); true } else false }
+        // Your own Back gesture/button presses Back on their phone (until connected, it just leaves).
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (dc?.state() == DataChannel.State.OPEN) send(JSONObject().put("t", "key").put("k", "back")) else finish()
+            }
+        })
 
         Signaling.listener = ::onSignal
         Signaling.open(JSONObject().put("t", "join").put("code", intent.getStringExtra("code")).put("name", deviceName()))
@@ -165,6 +153,12 @@ class ViewerActivity : AppCompatActivity() {
         if (isFinishing) return
         Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
         finish()
+    }
+
+    // Leaving this screen any way (Home, switching apps) ends the session, so the parent is never left sharing.
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) finish()
     }
 
     override fun onDestroy() {

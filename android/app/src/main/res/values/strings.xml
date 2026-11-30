@@ -37,7 +37,6 @@
     <string name="privacy">🔒 No one can connect without your code and your permission.</string>
 
     <!-- Viewer -->
-    <string name="viewer_title">Their phone</string>
     <string name="end">End</string>
     <string name="wait_allow">Waiting for them to tap Allow…</string>
     <string name="starting_video">Starting video…</string>
@@ -45,12 +44,6 @@
     <string name="bad_code">Wrong or expired code.</string>
     <string name="too_many">Too many wrong codes. Try again in 10 minutes.</string>
     <string name="conn_failed">Connection failed. Try Wi-Fi on both phones.</string>
-    <string name="back">◀  Back</string>
-    <string name="home">●  Home</string>
-    <string name="apps">▢  Apps</string>
-    <string name="type">⌨  Type</string>
-    <string name="type_hint">Type text to send</string>
-    <string name="send">Send</string>
 
     <!-- Shown on the parent's phone during a session -->
     <string name="notif_channel">Remote help session</string>

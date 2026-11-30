@@ -10,8 +10,8 @@ Available in English and Hindi. There's a switch at the top of the app.
 2. They read the code to you on a call.
 3. **Your phone:** type the code under *Helping someone?* and tap **Connect**.
 4. **Parent's phone:** tap **Allow**, then **Start now** on Android's screen-sharing prompt.
-5. You see their screen. Tap or swipe on it, or use **Back / Home / Apps / Type** at the bottom.
-6. To end it: either side taps **End** / **Stop**, or the red bar on the parent's screen. A session also ends after 15 minutes with no input.
+5. Their screen fills yours. Tap and swipe on it like your own phone. Your phone's **Back** gesture/button presses Back on theirs. Swipe up from the bottom of their picture for Home.
+6. To end it: tap **End** (top corner), or just leave the screen. The parent can tap **Stop** or the red bar. A session also ends after 15 minutes with no input.
 
 ## Safety
 
@@ -45,7 +45,7 @@ Main Android files (`android/app/src/main/java/com/remotehelp/`):
 | File | What it does |
 |---|---|
 | `MainActivity.kt` | Home screen, code display, Allow prompt, language switch |
-| `ViewerActivity.kt` | Your screen: shows their phone, sends taps/keys/text |
+| `ViewerActivity.kt` | Your screen: shows their phone full-screen, sends taps and Back |
 | `HostService.kt` | Parent side: screen capture → WebRTC, idle timeout, Stop |
 | `ControlService.kt` | Parent side: turns your taps into real taps (accessibility service), red Stop bar |
 | `Signaling.kt` | Server connection. **`SERVER_URL` is set here** |

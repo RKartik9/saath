@@ -34,7 +34,6 @@
     <string name="connect">कनेक्ट करें</string>
     <string name="privacy">🔒 आपके कोड और अनुमति के बिना कोई कनेक्ट नहीं कर सकता।</string>
 
-    <string name="viewer_title">उनका फ़ोन</string>
     <string name="end">खत्म करें</string>
     <string name="wait_allow">उनके “अनुमति दें” दबाने का इंतज़ार…</string>
     <string name="starting_video">वीडियो शुरू हो रहा है…</string>
@@ -42,12 +41,6 @@
     <string name="bad_code">गलत या पुराना कोड।</string>
     <string name="too_many">बहुत बार गलत कोड डाला गया। 10 मिनट बाद कोशिश करें।</string>
     <string name="conn_failed">कनेक्शन नहीं हुआ। दोनों फ़ोन पर Wi-Fi आज़माएं।</string>
-    <string name="back">◀  वापस</string>
-    <string name="home">●  होम</string>
-    <string name="apps">▢  ऐप्स</string>
-    <string name="type">⌨  लिखें</string>
-    <string name="type_hint">भेजने के लिए लिखें</string>
-    <string name="send">भेजें</string>
 
     <string name="notif_channel">रिमोट मदद सत्र</string>
     <string name="notif_title">आपकी स्क्रीन शेयर हो रही है</string>
