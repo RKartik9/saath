@@ -95,6 +95,7 @@ class HostService : Service() {
             })
         }
 
+        Signaling.adopt(this)
         Signaling.listener = { m ->
             when (m.optString("t")) {
                 "bye", "error" -> stop()

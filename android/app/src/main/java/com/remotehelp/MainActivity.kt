@@ -83,7 +83,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        if (waiting) Signaling.close()
+        if (waiting) Signaling.close(this)
         HostService.onEnded = null
         super.onDestroy()
     }
@@ -107,7 +107,7 @@ class MainActivity : AppCompatActivity() {
                 "error" -> showIdle(R.string.no_internet)
             }
         }
-        Signaling.open(JSONObject().put("t", "host"))
+        Signaling.open(JSONObject().put("t", "host"), this)
     }
 
     // Android 14+ defaults the prompt to "Share one app"; ask for the whole screen so the parent just taps Start.

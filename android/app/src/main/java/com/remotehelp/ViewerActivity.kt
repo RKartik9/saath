@@ -71,7 +71,7 @@ class ViewerActivity : AppCompatActivity() {
         })
 
         Signaling.listener = ::onSignal
-        Signaling.open(JSONObject().put("t", "join").put("code", intent.getStringExtra("code")).put("name", deviceName()))
+        Signaling.open(JSONObject().put("t", "join").put("code", intent.getStringExtra("code")).put("name", deviceName()), this)
     }
 
     private fun onSignal(m: JSONObject) {
@@ -160,7 +160,7 @@ class ViewerActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        Signaling.close() // server tells the parent's phone "bye", which stops sharing
+        Signaling.close(this) // server tells the parent's phone "bye", which stops sharing
         dc?.dispose()
         pc?.dispose()
         renderer.release()
