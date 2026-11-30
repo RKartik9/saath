@@ -1,0 +1,14 @@
+<resources>
+    <color name="bg">#F5F7FB</color>
+    <color name="card">#FFFFFF</color>
+    <color name="line">#E5E7EB</color>
+    <color name="ink">#111827</color>
+    <color name="muted">#6B7280</color>
+    <color name="blue">#2563EB</color>
+    <color name="green">#059669</color>
+    <color name="red">#DC2626</color>
+    <color name="dark">#0B0F19</color>
+    <color name="dark_line">#1F2937</color>
+    <color name="blue_soft">#E8EFFE</color>
+    <color name="green_soft">#E3F6EF</color>
+</resources>

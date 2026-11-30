@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">Saath</string>
+    <string name="tagline">Help family with their phone, from anywhere.</string>
+
+    <!-- Get help (parent) -->
+    <string name="need_help_title">Need help with your phone?</string>
+    <string name="need_help_desc">Your helper will see your screen and can tap for you, but only after you allow it.</string>
+    <string name="get_help">Get help</string>
+    <string name="tell_code">Tell your helper this code</string>
+    <string name="connecting">Connecting…</string>
+    <string name="waiting_helper">Waiting for your helper…</string>
+    <string name="cancel">Cancel</string>
+    <string name="sharing_now">You are sharing your screen</string>
+    <string name="stop_sharing">Stop sharing</string>
+    <string name="declined">You declined.</string>
+    <string name="expired">The code expired. Tap Get help again.</string>
+    <string name="helper_left">Your helper left.</string>
+    <string name="session_ended">Session ended.</string>
+    <string name="no_internet">Could not connect. Check the internet and try again.</string>
+
+    <string name="allow_title">Allow remote help?</string>
+    <string name="allow_msg">%1$s wants to SEE and CONTROL this phone.\n\nOnly allow it if you just gave them the code.</string>
+    <string name="allow">Allow</string>
+    <string name="deny">Deny</string>
+
+    <string name="setup_title">One-time setup</string>
+    <string name="setup_msg">Do this once, with your helper on a call:\n\n1. Tap OPEN SETTINGS.\n2. Find \"Saath\" (it may be under Installed or Downloaded apps).\n3. Turn it ON.\n\nGreyed out, or it says \"Restricted setting\"?\nTap APP INFO, then the ⋮ menu (top right), then \"Allow restricted settings\", and try again.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="app_info">App info</string>
+
+    <!-- Give help (you) -->
+    <string name="give_help_title">Helping someone?</string>
+    <string name="give_help_desc">Ask them to tap “Get help” and read you the 6-digit code.</string>
+    <string name="code_hint">6-digit code</string>
+    <string name="code_incomplete">Enter all 6 digits</string>
+    <string name="connect">Connect</string>
+    <string name="privacy">🔒 No one can connect without your code and your permission.</string>
+
+    <!-- Viewer -->
+    <string name="viewer_title">Their phone</string>
+    <string name="end">End</string>
+    <string name="wait_allow">Waiting for them to tap Allow…</string>
+    <string name="starting_video">Starting video…</string>
+    <string name="they_declined">They declined.</string>
+    <string name="bad_code">Wrong or expired code.</string>
+    <string name="too_many">Too many wrong codes. Try again in 10 minutes.</string>
+    <string name="conn_failed">Connection failed. Try Wi-Fi on both phones.</string>
+    <string name="back">◀  Back</string>
+    <string name="home">●  Home</string>
+    <string name="apps">▢  Apps</string>
+    <string name="type">⌨  Type</string>
+    <string name="type_hint">Type text to send</string>
+    <string name="send">Send</string>
+
+    <!-- Shown on the parent's phone during a session -->
+    <string name="notif_channel">Remote help session</string>
+    <string name="notif_title">Sharing your screen</string>
+    <string name="notif_text">Your helper can see and control this phone.</string>
+    <string name="stop">Stop</string>
+    <string name="banner">●  Helper connected · Tap here to STOP</string>
+    <string name="a11y_desc">Lets your helper tap and type on this phone, only while you are sharing your screen.</string>
+    <string name="switch_lang">हिंदी</string>
+</resources>

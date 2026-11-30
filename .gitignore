@@ -1,0 +1,9 @@
+node_modules/
+*.apk
+.DS_Store
+android/.gradle/
+android/.idea/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
