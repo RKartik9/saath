@@ -7,7 +7,6 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -64,7 +63,6 @@ class ViewerActivity : AppCompatActivity() {
             setOnTouchListener { _, e -> onTouch(e); true }
         }
 
-        findViewById<Button>(R.id.end).setOnClickListener { finish() }
         // Your own Back gesture/button presses Back on their phone (until connected, it just leaves).
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {

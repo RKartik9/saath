@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Their screen fills everything; only a small End button floats in the corner.
-     Your phone's own Back gesture/button = Back on their phone. Swipe on the picture for everything else. -->
+<!-- Their screen fills everything. Your Back gesture/button = Back on their phone.
+     To end: go Home or switch apps on your phone (ViewerActivity.onStop). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -43,22 +43,4 @@
                 android:textSize="18sp" />
         </LinearLayout>
     </FrameLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/end"
-        android:layout_width="wrap_content"
-        android:layout_height="40dp"
-        android:layout_gravity="top|end"
-        android:layout_margin="8dp"
-        android:alpha="0.92"
-        android:insetTop="0dp"
-        android:insetBottom="0dp"
-        android:minWidth="0dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:text="@string/end"
-        android:textColor="#FFFFFF"
-        android:textSize="13sp"
-        app:backgroundTint="@color/red"
-        app:cornerRadius="20dp" />
 </FrameLayout>

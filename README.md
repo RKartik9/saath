@@ -11,7 +11,7 @@ Available in English and Hindi. There's a switch at the top of the app.
 3. **Your phone:** type the code under *Helping someone?* and tap **Connect**.
 4. **Parent's phone:** tap **Allow**, then **Start now** on Android's screen-sharing prompt.
 5. Their screen fills yours. Tap and swipe on it like your own phone. Your phone's **Back** gesture/button presses Back on theirs. Swipe up from the bottom of their picture for Home.
-6. To end it: tap **End** (top corner), or just leave the screen. The parent can tap **Stop** or the red bar. A session also ends after 15 minutes with no input.
+6. To end it: leave the screen on your phone (go Home or switch apps). The parent can tap **Stop** or the red bar. A session also ends after 15 minutes with no input.
 
 ## Safety
 

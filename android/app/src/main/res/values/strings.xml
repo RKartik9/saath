@@ -37,7 +37,6 @@
     <string name="privacy">🔒 No one can connect without your code and your permission.</string>
 
     <!-- Viewer -->
-    <string name="end">End</string>
     <string name="wait_allow">Waiting for them to tap Allow…</string>
     <string name="starting_video">Starting video…</string>
     <string name="they_declined">They declined.</string>
