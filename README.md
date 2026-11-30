@@ -11,14 +11,14 @@ Available in English and Hindi. There's a switch at the top of the app.
 3. **Your phone:** type the code under *Helping someone?* and tap **Connect**.
 4. **Parent's phone:** tap **Allow**, then **Start now** on Android's screen-sharing prompt.
 5. Their screen fills yours. Tap and swipe on it like your own phone. Your phone's **Back** gesture/button presses Back on theirs. Swipe up from the bottom of their picture for Home.
-6. To end it: leave the screen on your phone (go Home or switch apps). The parent can tap **Stop** or the red bar. A session also ends after 15 minutes with no input.
+6. To end it: tap the red bar (in their picture), or leave the screen on your phone (go Home or switch apps). The parent can tap the red bar or **Stop** in the notification. A session also ends after 15 minutes with no input.
 
 ## Safety
 
 - Every session needs a **new code** and **two approvals** on the parent's phone: the app's Allow and Android's own screen-share prompt.
 - Each code works **once** and expires after **10 minutes**.
 - 5 wrong codes from one device lock it out for 10 minutes.
-- While connected, a **red bar** and a **notification** stay on the parent's phone, and one tap stops everything. You can't tap their red bar from your side.
+- While connected, a **red bar** and a **notification** stay on the parent's phone, and one tap stops everything. Either of you can tap the red bar.
 - Video and taps go **directly between the two phones**, encrypted by WebRTC. The server only connects the two phones and never sees the screen.
 - The app never gets background or always-on access.
 - Banking apps and password fields show up black. That's Android's protection and the app can't get around it.

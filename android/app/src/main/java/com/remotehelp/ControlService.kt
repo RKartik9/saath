@@ -6,10 +6,12 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Path
 import android.graphics.PixelFormat
+import android.os.Build
 import android.os.Bundle
 import android.util.DisplayMetrics
 import android.view.Gravity
 import android.view.View
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -36,7 +38,6 @@ class ControlService : AccessibilityService() {
                 (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(dm)
                 fun px(k: String, size: Int) = (m.optDouble(k, 0.0).coerceIn(0.0, 1.0) * (size - 1)).toFloat()
                 val x1 = px("x1", dm.widthPixels); val y1 = px("y1", dm.heightPixels)
-                if (onBanner(y1)) return // the helper can't stop the session for the parent
                 val path = Path().apply { moveTo(x1, y1); lineTo(px("x2", dm.widthPixels), px("y2", dm.heightPixels)) }
                 val ms = m.optLong("ms", 50).coerceIn(1, 3000)
                 dispatchGesture(GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, ms)).build(), null, null)
@@ -60,12 +61,6 @@ class ControlService : AccessibilityService() {
         }
     }
 
-    private fun onBanner(y: Float): Boolean {
-        val b = banner ?: return false
-        val loc = IntArray(2).also { b.getLocationOnScreen(it) }
-        return y >= loc[1] && y <= loc[1] + b.height
-    }
-
     /** Red "tap to stop" bar on top of everything. An accessibility overlay needs no extra permission. */
     fun showBanner(show: Boolean) {
         val wm = getSystemService(WINDOW_SERVICE) as WindowManager
@@ -85,6 +80,10 @@ class ControlService : AccessibilityService() {
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
-        ).apply { gravity = Gravity.BOTTOM })
+        ).apply {
+            gravity = Gravity.BOTTOM
+            // Sit above the navigation bar, not on it, or some phones (e.g. Samsung) send the tap to the nav bar.
+            if (Build.VERSION.SDK_INT >= 30) fitInsetsTypes = WindowInsets.Type.systemBars()
+        })
     }
 }
