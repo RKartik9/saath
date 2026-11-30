@@ -10,9 +10,9 @@ import okhttp3.WebSocketListener
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
-// Point this at your deployed server (must be wss:// in production).
-// 10.0.2.2 = your laptop from the Android emulator; use the laptop's LAN IP for real phones.
-const val SERVER_URL = "ws://192.168.29.239:8080"
+// Signaling server on Render. For local testing use ws://<mac-ip>:8080 and re-add
+// android:usesCleartextTraffic="true" to the manifest.
+const val SERVER_URL = "wss://saath-signaling.onrender.com"
 
 /** One signaling connection per app (a phone is either helping or being helped). Messages arrive on the main thread. */
 object Signaling {

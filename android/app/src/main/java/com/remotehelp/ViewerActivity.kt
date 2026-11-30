@@ -3,12 +3,14 @@ package com.remotehelp
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -26,6 +28,7 @@ import kotlin.math.hypot
 /** Runs on the helper's phone: shows the remote screen and sends touches/keys/text. */
 class ViewerActivity : AppCompatActivity() {
     private lateinit var renderer: SurfaceViewRenderer
+    private lateinit var stage: View
     private lateinit var statusBox: View
     private lateinit var status: TextView
     private var pc: PeerConnection? = null
@@ -40,14 +43,22 @@ class ViewerActivity : AppCompatActivity() {
         super.onCreate(b)
         setContentView(R.layout.activity_viewer)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        stage = findViewById(R.id.stage)
+        stage.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> fitRenderer() }
         statusBox = findViewById(R.id.statusBox)
         status = findViewById(R.id.status)
 
         renderer = findViewById<SurfaceViewRenderer>(R.id.screen).apply {
             init(Rtc.egl.eglBaseContext, object : RendererCommon.RendererEvents {
-                override fun onFirstFrameRendered() { runOnUiThread { statusBox.visibility = View.GONE } }
+                override fun onFirstFrameRendered() {
+                    runOnUiThread {
+                        statusBox.visibility = View.GONE
+                        Toast.makeText(this@ViewerActivity, R.string.connected, Toast.LENGTH_SHORT).show()
+                    }
+                }
                 override fun onFrameResolutionChanged(w: Int, h: Int, rot: Int) {
                     if (rot % 180 == 0) { vw = w; vh = h } else { vw = h; vh = w }
+                    runOnUiThread { fitRenderer() }
                 }
             })
             setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT)
@@ -118,6 +129,18 @@ class ViewerActivity : AppCompatActivity() {
                     .put("x2", z.first).put("y2", z.second).put("ms", (e.eventTime - downT).coerceIn(30, 3000)))
             }
         }
+    }
+
+    /** Make the video view exactly the video's shape, as large as fits, centered. */
+    private fun fitRenderer() {
+        if (vw == 0 || vh == 0 || stage.width == 0) return
+        val s = minOf(stage.width / vw.toFloat(), stage.height / vh.toFloat())
+        val w = (vw * s).toInt()
+        val h = (vh * s).toInt()
+        val lp = renderer.layoutParams as FrameLayout.LayoutParams
+        if (lp.width == w && lp.height == h) return
+        lp.width = w; lp.height = h; lp.gravity = Gravity.CENTER
+        renderer.layoutParams = lp
     }
 
     /** View pixel → 0..1 position on the remote screen, accounting for letterboxing. */

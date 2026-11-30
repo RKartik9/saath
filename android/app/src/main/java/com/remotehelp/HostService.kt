@@ -14,6 +14,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.DisplayMetrics
 import android.view.WindowManager
+import android.widget.Toast
 import org.json.JSONObject
 import org.webrtc.DataChannel
 import org.webrtc.PeerConnection
@@ -71,6 +72,9 @@ class HostService : Service() {
 
         val pc = Rtc.peer(this, object : Obs() {
             override fun onConnectionChange(s: PeerConnection.PeerConnectionState?) {
+                if (s == PeerConnection.PeerConnectionState.CONNECTED) main.post {
+                    Toast.makeText(this@HostService, localized().getString(R.string.connected), Toast.LENGTH_SHORT).show()
+                }
                 if (s == PeerConnection.PeerConnectionState.FAILED) main.post { stop() }
             }
         })
@@ -125,11 +129,14 @@ class HostService : Service() {
     private fun notification(): Notification {
         val l = localized()
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel("session", l.getString(R.string.notif_channel), NotificationManager.IMPORTANCE_DEFAULT))
+        // Silent: LOW importance shows the notification (with Stop) but never plays a sound or pops up.
+        // A channel's sound can't be changed after creation, so this uses a new id and removes the old noisy one.
+        nm.deleteNotificationChannel("session")
+        nm.createNotificationChannel(NotificationChannel("session_silent", l.getString(R.string.notif_channel), NotificationManager.IMPORTANCE_LOW))
         val stopIntent = PendingIntent.getService(
             this, 0, Intent(this, HostService::class.java).setAction("stop"), PendingIntent.FLAG_IMMUTABLE
         )
-        return Notification.Builder(this, "session")
+        return Notification.Builder(this, "session_silent")
             .setSmallIcon(android.R.drawable.ic_menu_view)
             .setContentTitle(l.getString(R.string.notif_title))
             .setContentText(l.getString(R.string.notif_text))

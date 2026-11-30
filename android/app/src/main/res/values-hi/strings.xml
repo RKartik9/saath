@@ -56,4 +56,5 @@
     <string name="banner">●  सहायक जुड़े हैं · बंद करने के लिए यहां दबाएं</string>
     <string name="a11y_desc">जब आप स्क्रीन शेयर कर रहे हों, सिर्फ़ तब आपके सहायक इस फ़ोन पर टैप और टाइप कर सकते हैं।</string>
     <string name="switch_lang">English</string>
+    <string name="connected">कनेक्ट हो गया</string>
 </resources>

@@ -60,4 +60,5 @@
     <string name="banner">●  Helper connected · Tap here to STOP</string>
     <string name="a11y_desc">Lets your helper tap and type on this phone, only while you are sharing your screen.</string>
     <string name="switch_lang">हिंदी</string>
+    <string name="connected">Connected</string>
 </resources>

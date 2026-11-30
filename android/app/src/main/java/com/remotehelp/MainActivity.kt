@@ -2,6 +2,7 @@ package com.remotehelp
 
 import android.Manifest
 import android.content.Intent
+import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
@@ -98,7 +99,7 @@ class MainActivity : AppCompatActivity() {
                     .setTitle(R.string.allow_title)
                     .setMessage(getString(R.string.allow_msg, m.optString("name")))
                     .setCancelable(false)
-                    .setPositiveButton(R.string.allow) { _, _ -> askCapture.launch(getSystemService(MediaProjectionManager::class.java).createScreenCaptureIntent()) }
+                    .setPositiveButton(R.string.allow) { _, _ -> askCapture.launch(captureIntent()) }
                     .setNegativeButton(R.string.deny) { _, _ -> deny() }
                     .show()
                 "expired" -> showIdle(R.string.expired)
@@ -107,6 +108,13 @@ class MainActivity : AppCompatActivity() {
             }
         }
         Signaling.open(JSONObject().put("t", "host"))
+    }
+
+    // Android 14+ defaults the prompt to "Share one app"; ask for the whole screen so the parent just taps Start.
+    private fun captureIntent(): Intent {
+        val pm = getSystemService(MediaProjectionManager::class.java)
+        return if (Build.VERSION.SDK_INT >= 34) pm.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+        else pm.createScreenCaptureIntent()
     }
 
     private fun deny() {
